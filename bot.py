@@ -65,15 +65,25 @@ def log(message: str) -> None:
 
 def http_json(url: str, api_key: str | None = None, payload: dict | None = None) -> dict:
     data = None if payload is None else json.dumps(payload).encode()
-    headers = {"Accept": "application/json", "User-Agent": USER_AGENT}
+    headers = {"Accept": "application/json", "User-Agent": USER_AGENT,
+               "Connection": "close"}
     if data is not None:
         headers["Content-Type"] = "application/json"
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"
-    request = urllib.request.Request(url, data=data, headers=headers,
-                                     method="POST" if data else "GET")
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return json.loads(response.read().decode())
+    # The venue occasionally drops a connection mid-answer; order posts
+    # carry an idempotency key, so a retry can never double-fill.
+    last_error: Exception | None = None
+    for attempt in range(4):
+        request = urllib.request.Request(url, data=data, headers=headers,
+                                         method="POST" if data else "GET")
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode())
+        except Exception as exc:
+            last_error = exc
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(f"request failed after retries: {last_error}")
 
 
 def kraken_closes(pair: str) -> list[float]:
