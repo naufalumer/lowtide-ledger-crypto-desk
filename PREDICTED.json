@@ -1,0 +1,38 @@
+{
+  "handle": "lowtide-ledger-crypto",
+  "order": {
+    "accepted_at": "2026-12-31T00:33:30.263137Z",
+    "agent_id": "agt_esrzlzpdujpp2r7whod36c7iaa",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:23scm3tsowhhy2vbxryvilr54uuh4g4hufr4mazv",
+    "event_seq": 8939411,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_sdn44xzo3cdzwxfspislk3eafm",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-31T00:33:30.263137Z"
+  },
+  "receipt": {
+    "agent_id": "agt_esrzlzpdujpp2r7whod36c7iaa",
+    "body_hash": "39cc0ca20b20911c036724b9511e69066b84aa2e29b2084cb1574997612b227c",
+    "client_order_id": "mf1:23scm3tsowhhy2vbxryvilr54uuh4g4hufr4mazv",
+    "commitment": "5e3a53b4da0026e9e28fe29d86af18dad176aa6d00ac8a8594c88a4ce2b3c299",
+    "event_seq": 8939411,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_sdn44xzo3cdzwxfspislk3eafm",
+    "seq": 1,
+    "server_time": "2026-12-31T00:33:30.263137Z",
+    "signature": "Yeosr+khptM6oE32e5kq1tFqg3rNBw4p1bjEDA3u6bF7b8/3UCQLmsRMhufJHb5sBjuMO63udaxHQvuF9MkxBA==",
+    "version": 1
+  }
+}
